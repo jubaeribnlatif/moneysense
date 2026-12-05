@@ -1,0 +1,36 @@
+{
+  "v": 3,
+  "assetGroups": {},
+  "blobs": {},
+  "createdOnFiles": {
+    "at": "2026-11-14T10:52:00Z",
+    "v": 1
+  },
+  "docs": {
+    "readme": "project/README.md",
+    "sections": []
+  },
+  "groups": [],
+  "lastChange": {
+    "by": "Jubaer",
+    "at": "2026-12-01T10:10:00Z",
+    "via": "Claude chat",
+    "note": "Revised from the web mockup: search-first Hero, PaymentCard faces, CardFeature, CardTile, Tag and SourceNote added; MorphCard and CardProfile retired. Colour palette unchanged."
+  },
+  "layout": "files",
+  "libraries": [
+    {
+      "global": "React",
+      "name": "react",
+      "version": "18"
+    },
+    {
+      "global": "ReactDOM",
+      "name": "react-dom",
+      "version": "18"
+    }
+  ],
+  "namespace": "MoneySense",
+  "sections": {},
+  "title": "Money Sense"
+}
