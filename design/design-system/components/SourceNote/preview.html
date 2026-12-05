@@ -1,0 +1,6 @@
+<!-- @dsCard group="Cards" height=210 subtitle="Source status for a card or offer." -->
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;padding:32px;background:var(--surface-100);color:var(--ink);font-family:var(--font-sans)}.row{display:flex;flex-wrap:wrap;gap:24px;align-items:center}</style></head><body><div id="root"></div><script>
+var h=React.createElement, M=window.MoneySense;
+function App(){return h('div',{style:{display:'grid',gap:16,maxWidth:520}},h(M.SourceNote,{status:'bank-confirmed',date:'Verified 28 Nov 2026'}),h(M.SourceNote,{status:'bank-supplied'}),h(M.SourceNote,{status:'editor-checked'}));}
+ReactDOM.createRoot(document.getElementById("root")).render(h(App));
+</script></body></html>

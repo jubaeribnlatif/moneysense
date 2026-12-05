@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Money Sense bank page</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/money-sense/tokens.css">
+<link rel="stylesheet" href="ds/money-sense/components/bundle.css">
+<script src="ds/money-sense/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0; background: var(--surface-100); color: var(--ink); font-family: var(--font-sans); }
+.bp-s { transform-box: fill-box; transform-origin: center; }
+.bp-cloud { animation: bpdrift 70s linear infinite; }
+.bp-cloud.b { animation-duration: 95s; animation-delay: -40s; }
+.bp-cloud.c { animation-duration: 55s; animation-delay: -15s; }
+@keyframes bpdrift { from { transform: translateX(-360px); } to { transform: translateX(1560px); } }
+.bp-float { animation: bpfloat 7s ease-in-out infinite; }
+.bp-float.b { animation-duration: 9s; animation-delay: -3s; }
+.bp-float.c { animation-duration: 8s; animation-delay: -5s; }
+@keyframes bpfloat { 0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); } 50% { transform: translateY(-18px) rotate(calc(var(--r, 0deg) + 3deg)); } }
+.bp-win { animation: bptwinkle 4s ease-in-out infinite; }
+.bp-win.b { animation-delay: -1.2s; } .bp-win.c { animation-delay: -2.4s; } .bp-win.d { animation-delay: -3.3s; }
+@keyframes bptwinkle { 0%, 100% { opacity: .15; } 50% { opacity: 1; } }
+.bp-sun { animation: bppulse 6s ease-in-out infinite; }
+@keyframes bppulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+.bp-spark { animation: bpspark 3s ease-in-out infinite; }
+.bp-spark.b { animation-delay: -1s; } .bp-spark.c { animation-delay: -2s; }
+@keyframes bpspark { 0%, 100% { transform: scale(.4); opacity: .2; } 50% { transform: scale(1); opacity: 1; } }
+.bp-rise-in { animation: bprise 900ms var(--ease-premium) both; }
+.bp-rise-in.d1 { animation-delay: 120ms; } .bp-rise-in.d2 { animation-delay: 240ms; } .bp-rise-in.d3 { animation-delay: 360ms; } .bp-rise-in.d4 { animation-delay: 480ms; }
+@keyframes bprise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.bp-tick { display: flex; width: max-content; animation: bptick 48s linear infinite; }
+.bp-tickwrap:hover .bp-tick { animation-play-state: paused; }
+@keyframes bptick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.bp-art { position: relative; display: block; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-hair); transition: transform 500ms var(--ease-premium), box-shadow var(--dur-fast) var(--ease-premium); }
+.bp-art:hover { transform: translateY(-8px); box-shadow: var(--shadow-glow); }
+.bp-art svg { display: block; width: 100%; height: auto; }
+.bp-plane { animation: bpfly 9s linear infinite; }
+@keyframes bpfly { from { transform: translate(-140px, 30px); } to { transform: translate(420px, -30px); } }
+.bp-steam { animation: bpsteam 3.2s ease-in infinite; }
+.bp-steam.b { animation-delay: -1.1s; } .bp-steam.c { animation-delay: -2.1s; }
+@keyframes bpsteam { 0% { transform: translateY(14px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(-34px); opacity: 0; } }
+.bp-bag { transform-box: fill-box; transform-origin: 50% 0; animation: bpswing 4s ease-in-out infinite; }
+@keyframes bpswing { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+.bp-lantern { transform-box: fill-box; transform-origin: 50% 0; animation: bpswing 5s ease-in-out infinite; }
+.bp-fall { animation: bpfall 5s linear infinite; }
+.bp-fall.b { animation-delay: -1.6s; } .bp-fall.c { animation-delay: -3.2s; }
+@keyframes bpfall { from { transform: translateY(-30px); opacity: 0; } 15% { opacity: 1; } to { transform: translateY(300px); opacity: 0; } }
+.bp-bar { transform-origin: left center; transform-box: fill-box; animation: bpgrow 1400ms var(--ease-premium) both; }
+@keyframes bpgrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.bp-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: bpdraw 2400ms var(--ease-premium) 300ms forwards; }
+@keyframes bpdraw { to { stroke-dashoffset: 0; } }
+.bp-line { transform-origin: left center; animation: bpgrow 2200ms var(--ease-premium) both; }
+.bp-dot { animation: bpdot 600ms var(--ease-premium) both; }
+.bp-dot.s2 { animation-delay: 700ms; } .bp-dot.s3 { animation-delay: 1400ms; }
+@keyframes bpdot { from { background: var(--surface-300); } to { background: var(--accent); } }
+@supports (animation-timeline: view()) {
+  .bp-scroll { animation-timeline: view(); animation-range: entry 5% entry 60%; animation-duration: 1ms; animation-delay: 0s; }
+  .bp-bar, .bp-draw, .bp-line, .bp-dot { animation-timeline: view(); animation-range: entry 10% entry 75%; animation-duration: auto; animation-delay: 0s !important; animation-timing-function: linear; }
+  .bp-rise { animation: bprise linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+}
+.bp-art, .bp-art:hover, .bp-link, .bp-link:hover { text-decoration: none; color: var(--ink); }
+.bp-prog { height: 100%; width: 0; background: var(--accent); }
+.bp-prog.run { animation: bpprog 30s linear forwards; }
+@keyframes bpprog { from { width: 0; } to { width: 100%; } }
+.bp-slide { transition: transform 560ms var(--ease-premium), opacity 560ms var(--ease-premium); }
+.bp-seg { display: block; width: 72px; padding: 10px 0; border: 0; background: transparent; cursor: pointer; }
+.bp-seg:focus-visible { outline: none; box-shadow: var(--shadow-focus); border-radius: 4px; }
+.bp-segtrack { display: block; height: 4px; border-radius: 999px; background: var(--surface-300); overflow: hidden; }
+.bp-segfill { display: block; height: 100%; width: 0; background: var(--accent); }
+.bp-segfill.run { animation: bpprog 6000ms linear forwards; }
+.bp-segfill.done { width: 100%; }
+.bp-ring { animation: bpring 2.6s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes bpring { from { transform: scale(1); opacity: .5; } to { transform: scale(1.7); opacity: 0; } }
+.bp-sheen { animation: bpsheen 6s ease-in-out infinite; }
+@keyframes bpsheen { 0%, 55% { transform: translateX(-120%); } 100% { transform: translateX(260%); } }
+.bp-play { display: grid; place-items: center; width: 88px; height: 88px; border: 0; border-radius: 999px; background: var(--card-silver); color: var(--card-ink-dark); cursor: pointer; box-shadow: 0 0 0 4px var(--ink); transition: box-shadow var(--dur-fast) var(--ease-premium); }
+.bp-play:hover { box-shadow: 0 0 0 4px var(--accent); }
+.bp-play:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
+.bp-vid { display: grid; grid-template-columns: 96px 1fr; gap: 16px; align-items: center; width: 100%; padding: 12px; border: 0; border-radius: 14px; background: var(--surface-200); box-shadow: var(--shadow-hair); text-align: left; cursor: pointer; color: var(--ink); font-family: var(--font-sans); transition: box-shadow var(--dur-fast) var(--ease-premium); }
+.bp-vid:hover { box-shadow: var(--shadow-glow); }
+.bp-vid[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--ink); }
+.bp-vid:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
+@media (max-width: 860px) {
+  .bp-h1 { font-size: 64px !important; }
+  .bp-h2 { font-size: 40px !important; }
+  .bp-pad { padding-left: 20px !important; padding-right: 20px !important; }
+  .bp-two { grid-template-columns: minmax(0, 1fr) !important; }
+  .bp-four { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .bp-art-panel { min-height: 460px !important; }
+  .bp-banner { height: 560px !important; }
+  .bp-copy { max-width: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bp-segfill, .bp-slide, .bp-ring, .bp-sheen, .bp-prog, .bp-cloud, .bp-float, .bp-win, .bp-sun, .bp-spark, .bp-rise-in, .bp-tick, .bp-plane, .bp-steam, .bp-bag, .bp-lantern, .bp-fall, .bp-bar, .bp-draw, .bp-line, .bp-dot, .bp-rise { animation: none !important; opacity: 1; transform: none; stroke-dashoffset: 0; }
+  .bp-art { transition: none; }
+}
+</style>
+</helmet>
+<x-import component-from-global-scope="MoneySense.Nav" links="{{ navLinks }}" cta="Your cards"></x-import>
+
+<main>
+<div style="max-width: 1344px; margin: 0 auto; padding: 40px 24px 0; box-sizing: border-box;" class="bp-pad">
+  <section aria-label="Northbridge Bank" class="bp-two" style="display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 56px; align-items: stretch;">
+    <div class="bp-copy" style="display: flex; flex-direction: column; justify-content: space-between; gap: 48px; min-width: 0;">
+      <div style="display: flex; flex-direction: column; gap: 28px;">
+        <div class="bp-rise-in" style="display: flex; align-items: center; gap: 16px;">
+          <span aria-hidden="true" style="display: grid; place-items: center; flex: none; width: 64px; height: 64px; border-radius: 14px; background: var(--card-graphite); color: var(--card-ink-light); font: 400 40px/1 var(--font-display);">N</span>
+          <div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start;"><div style="font: 700 11px/16px var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-text);">Bank partner page</div><x-import component-from-global-scope="MoneySense.Badge" kind="sponsored">Sponsored</x-import></div>
+        </div>
+        <h1 class="bp-h1 bp-rise-in d1" style="margin: 0; font: 400 104px/0.98 var(--font-display); letter-spacing: -0.04em; color: var(--ink);">Northbridge Bank.</h1>
+        <p class="bp-rise-in d2" style="margin: 0; max-width: 500px; font: 400 18px/28px var(--font-sans); color: var(--ink-soft);">Three cards and twelve live offers, each checked against what the bank sent us and dated.</p>
+        <div class="bp-rise-in d3" style="display: flex; flex-wrap: wrap; gap: 12px;">
+          <x-import component-from-global-scope="MoneySense.Button" variant="primary" size="lg" icon="arrow-right" icon-position="right" href="#cards">See the cards</x-import>
+          <x-import component-from-global-scope="MoneySense.Button" variant="outline" size="lg" href="#offers">Browse offers</x-import>
+        </div>
+      </div>
+      <dl class="bp-rise-in d4" style="margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;">
+        <sc-for list="{{ heroStats }}" as="h" hint-placeholder-count="4">
+          <div style="display: flex; flex-direction: column-reverse; gap: 4px; padding: 20px 24px; border-radius: 14px; background: var(--surface-200); box-shadow: var(--shadow-hair);"><dt style="font: 500 12px/18px var(--font-sans); color: var(--ink-muted);">{{ h.label }}</dt><dd style="margin: 0; font: 400 36px/40px var(--font-utility); letter-spacing: -0.03em; color: var(--ink); font-variant-numeric: tabular-nums;">{{ h.value }}</dd></div>
+        </sc-for>
+      </dl>
+    </div>
+    <div class="bp-art-panel" style="position: relative; min-height: 680px; border-radius: 16px; overflow: hidden; background: var(--card-graphite); box-shadow: var(--shadow-hair);">
+      <svg viewBox="440 40 700 640" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Animated comic scene: a bank building with columns under drifting clouds, with three payment cards floating beside it" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block;">
+      <defs>
+        <pattern id="hd1" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="7" cy="7" r="2.6" style="fill:var(--card-silver);opacity:.16"></circle></pattern>
+        <pattern id="hd2" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="4.5" cy="4.5" r="1.5" style="fill:var(--card-silver);opacity:.2"></circle></pattern>
+      </defs>
+      <rect width="1200" height="680" fill="url(#hd1)"></rect>
+      <rect y="380" width="1200" height="300" fill="url(#hd2)"></rect>
+      <g transform="translate(10 10)"><circle cx="930" cy="170" r="92" style="fill:var(--card-lime)"></circle></g>
+      <circle class="bp-sun bp-s" cx="930" cy="170" r="92" style="fill:var(--card-silver);stroke:var(--ink);stroke-width:5"></circle>
+      <g class="bp-cloud" transform="translate(0 70)"><g><ellipse cx="0" cy="40" rx="86" ry="26" style="fill:var(--card-silver);stroke:var(--ink);stroke-width:5"></ellipse><ellipse cx="-24" cy="22" rx="38" ry="26" style="fill:var(--card-silver);stroke:var(--ink);stroke-width:5"></ellipse><ellipse cx="30" cy="26" rx="30" ry="20" style="fill:var(--card-silver);stroke:var(--ink);stroke-width:5"></ellipse><rect x="-82" y="30" width="170" height="30" style="fill:var(--card-silver)"></rect></g></g>
+      <g class="bp-cloud b" transform="translate(0 230)"><g><ellipse cx="0" cy="40" rx="64" ry="20" style="fill:var(--surface-300);stroke:var(--ink);stroke-width:5"></ellipse><ellipse cx="-18" cy="24" rx="28" ry="20" style="fill:var(--surface-300);stroke:var(--ink);stroke-width:5"></ellipse><rect x="-60" y="34" width="126" height="22" style="fill:var(--surface-300)"></rect></g></g>
+      <g class="bp-cloud c" transform="translate(0 150)"><g><ellipse cx="0" cy="40" rx="50" ry="16" style="fill:var(--card-silver);stroke:var(--ink);stroke-width:5;opacity:.9"></ellipse><ellipse cx="-14" cy="26" rx="22" ry="16" style="fill:var(--card-silver);stroke:var(--ink);stroke-width:5;opacity:.9"></ellipse><rect x="-46" y="34" width="98" height="18" style="fill:var(--card-silver)"></rect></g></g>
+      <g transform="translate(10 10)" style="fill:var(--card-lime)"><rect x="560" y="470" width="86" height="130"></rect><rect x="1010" y="440" width="90" height="160"></rect><rect x="700" y="330" width="260" height="270"></rect></g>
+      <rect x="560" y="470" width="86" height="130" style="fill:var(--card-slate);stroke:var(--ink);stroke-width:5"></rect>
+      <rect x="1010" y="440" width="90" height="160" style="fill:var(--card-slate);stroke:var(--ink);stroke-width:5"></rect>
+      <rect x="1100" y="500" width="100" height="100" style="fill:var(--surface-300);stroke:var(--ink);stroke-width:5"></rect>
+      <path d="M690 330 L830 232 L970 330 Z" style="fill:var(--card-silver);stroke:var(--ink);stroke-width:5;stroke-linejoin:round"></path>
+      <rect x="700" y="330" width="260" height="270" style="fill:var(--surface-300);stroke:var(--ink);stroke-width:5"></rect>
+      <circle cx="830" cy="292" r="22" style="fill:var(--card-graphite);stroke:var(--ink);stroke-width:5"></circle>
+      <g style="fill:var(--card-silver);stroke:var(--ink);stroke-width:5"><rect x="722" y="352" width="26" height="206"></rect><rect x="772" y="352" width="26" height="206"></rect><rect x="862" y="352" width="26" height="206"></rect><rect x="912" y="352" width="26" height="206"></rect></g>
+      <rect x="802" y="470" width="56" height="130" style="fill:var(--card-graphite);stroke:var(--ink);stroke-width:5"></rect>
+      <rect x="686" y="558" width="288" height="14" style="fill:var(--card-silver);stroke:var(--ink);stroke-width:5"></rect>
+      <g style="fill:var(--card-lime)"><rect class="bp-win" x="576" y="490" width="14" height="18"></rect><rect class="bp-win c" x="606" y="490" width="14" height="18"></rect><rect class="bp-win b" x="576" y="526" width="14" height="18"></rect><rect class="bp-win d" x="606" y="526" width="14" height="18"></rect><rect class="bp-win d" x="1026" y="462" width="14" height="18"></rect><rect class="bp-win" x="1056" y="462" width="14" height="18"></rect><rect class="bp-win c" x="1026" y="500" width="14" height="18"></rect><rect class="bp-win b" x="1056" y="500" width="14" height="18"></rect><rect class="bp-win" x="1026" y="538" width="14" height="18"></rect><rect class="bp-win d" x="1056" y="538" width="14" height="18"></rect></g>
+      <rect x="0" y="600" width="1200" height="80" style="fill:var(--card-slate);stroke:var(--ink);stroke-width:5"></rect>
+      <g class="bp-float" style="--r:-8deg"><g transform="translate(500 110) rotate(-8)"><g transform="translate(8 8)"><rect width="200" height="126" rx="14" style="fill:var(--card-lime)"></rect></g><rect width="200" height="126" rx="14" style="fill:var(--card-silver);stroke:var(--ink);stroke-width:5"></rect><rect x="18" y="26" width="38" height="28" rx="6" style="fill:var(--card-graphite);stroke:var(--ink);stroke-width:4"></rect><rect x="18" y="82" width="120" height="8" rx="4" style="fill:var(--ink);opacity:.5"></rect><rect x="18" y="98" width="70" height="8" rx="4" style="fill:var(--ink);opacity:.35"></rect></g></g>
+      <g class="bp-float b" style="--r:6deg"><g transform="translate(880 410) rotate(6)"><g transform="translate(8 8)"><rect width="180" height="114" rx="14" style="fill:var(--card-lime)"></rect></g><rect width="180" height="114" rx="14" style="fill:var(--card-graphite);stroke:var(--card-silver);stroke-width:5"></rect><circle cx="148" cy="30" r="14" style="fill:none;stroke:var(--card-silver);stroke-width:4"></circle><circle cx="132" cy="30" r="14" style="fill:none;stroke:var(--card-silver);stroke-width:4"></circle><rect x="18" y="76" width="100" height="8" rx="4" style="fill:var(--card-silver);opacity:.6"></rect></g></g>
+      <g class="bp-float c" style="--r:-3deg"><g transform="translate(470 430) rotate(-3)"><g transform="translate(8 8)"><rect width="170" height="108" rx="14" style="fill:var(--card-lime)"></rect></g><rect width="170" height="108" rx="14" style="fill:var(--surface-300);stroke:var(--ink);stroke-width:5"></rect><rect x="16" y="22" width="30" height="22" rx="5" style="fill:var(--card-silver);stroke:var(--ink);stroke-width:4"></rect><rect x="16" y="70" width="90" height="8" rx="4" style="fill:var(--ink);opacity:.45"></rect></g></g>
+      <g style="fill:var(--card-lime)"><path class="bp-spark bp-s" d="M640 90 l6 16 l16 6 l-16 6 l-6 16 l-6 -16 l-16 -6 l16 -6 z"></path><path class="bp-spark b bp-s" d="M1080 120 l5 13 l13 5 l-13 5 l-5 13 l-5 -13 l-13 -5 l13 -5 z"></path><path class="bp-spark c bp-s" d="M480 330 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 z"></path></g>
+    </svg>
+    </div>
+  </section>
+</div>
+
+<div class="bp-tickwrap" role="region" aria-label="Live Northbridge offers" style="margin-top: 32px; overflow: hidden; padding: 4px 0;">
+  <div class="bp-tick">
+    <sc-for list="{{ ticker }}" as="t" hint-placeholder-count="12">
+      <span style="display: inline-flex; align-items: center; gap: 12px; margin-right: 12px; padding: 12px 20px; border-radius: 999px; background: var(--surface-200); box-shadow: var(--shadow-hair); white-space: nowrap; font: 500 14px/20px var(--font-sans);"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 999px; background: var(--accent);"></span><span style="color: var(--ink);">{{ t.name }}</span><span style="color: var(--ink-muted); font-family: var(--font-utility);">{{ t.deal }}</span></span>
+    </sc-for>
+  </div>
+</div>
+
+<section id="cards" aria-label="Northbridge cards" style="max-width: 1200px; margin: 0 auto; padding: 128px 24px 0; box-sizing: border-box;" class="bp-pad">
+  <div style="font: 700 11px/16px var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-text);">Cards</div>
+  <h2 class="bp-h2 bp-rise" style="margin: 12px 0 0; font: 400 64px/1.02 var(--font-display); letter-spacing: -0.035em;">Three cards, side by side.</h2>
+  <p style="margin: 16px 0 0; max-width: 560px; font: 400 18px/28px var(--font-sans); color: var(--ink-soft);">Fees, renewal terms and income limits as the bank confirmed them. Pick a card to read its terms.</p>
+  <div style="margin-top: 48px;" onMouseEnter="{{ hold }}" onMouseLeave="{{ release }}"><x-import component-from-global-scope="MoneySense.CardFeature" card="{{ featured }}"></x-import></div>
+  <ul class="ms-shelf" style="margin: 32px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;">
+    <sc-for list="{{ tiles }}" as="t" hint-placeholder-count="3"><li><x-import component-from-global-scope="MoneySense.CardTile" card="{{ t.card }}" selected="{{ t.on }}" on-select="{{ t.pick }}"></x-import></li></sc-for>
+  </ul>
+</section>
+
+<section aria-label="Sponsored banner" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px 0; box-sizing: border-box;" class="bp-pad">
+  <div class="bp-banner" role="group" aria-roledescription="carousel" aria-label="Northbridge banners" onMouseEnter="{{ bhold }}" onMouseLeave="{{ brelease }}" style="position: relative; height: 320px; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-hair);">
+    <sc-for list="{{ banners }}" as="b" hint-placeholder-count="3">
+      <div class="bp-slide" aria-hidden="{{ b.hidden }}" aria-roledescription="slide" style="{{ b.style }}">
+        <div aria-hidden="true" style="position: absolute; inset: 0; background-image: radial-gradient(currentColor 1.2px, transparent 1.4px); background-size: 14px 14px; opacity: .1;"></div>
+        <div class="bp-two" style="position: relative; height: 100%; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center;">
+          <div style="padding: 48px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start;">
+            <span style="font: 700 10px/12px var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase; opacity: .75;">Sponsored · Northbridge Bank</span>
+            <div style="font: 400 48px/52px var(--font-display); letter-spacing: -0.03em; max-width: 560px;">{{ b.title }}</div>
+            <div style="font: 400 16px/24px var(--font-sans); opacity: .8;">{{ b.line }}</div>
+            <x-import component-from-global-scope="MoneySense.Button" variant="{{ b.variant }}" size="md" icon="arrow-right" icon-position="right" href="#">Read the terms</x-import>
+          </div>
+          <div aria-hidden="true" style="position: relative; height: 100%; min-height: 200px;">
+            <svg viewBox="0 0 400 320" style="position: absolute; inset: 0; width: 100%; height: 100%;" preserveAspectRatio="xMidYMid meet">
+              <g class="bp-float" style="--r:-8deg"><g transform="translate(70 90) rotate(-8)"><g transform="translate(8 8)"><rect width="230" height="144" rx="14" style="fill:var(--card-lime)"></rect></g><rect width="230" height="144" rx="14" style="{{ b.cardStyle }}"></rect><rect x="22" y="32" width="44" height="32" rx="6" style="fill:var(--card-graphite);stroke:var(--ink);stroke-width:4"></rect><rect x="22" y="100" width="130" height="8" rx="4" style="fill:var(--ink);opacity:.5"></rect></g></g>
+              <path class="bp-spark bp-s" d="M335 70 l5 13 l13 5 l-13 5 l-5 13 l-5 -13 l-13 -5 l13 -5 z" style="fill:var(--card-lime)"></path>
+              <path class="bp-spark b bp-s" d="M50 260 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 z" style="fill:var(--card-lime)"></path>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+  <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 12px;">
+    <div role="group" aria-label="Choose banner" style="display: flex; gap: 8px;">
+      <sc-for list="{{ banners }}" as="b" hint-placeholder-count="3"><button class="bp-seg" type="button" aria-label="{{ b.label }}" aria-pressed="{{ b.pressed }}" onClick="{{ b.pick }}"><span class="bp-segtrack"><span class="{{ b.fillCls }}"></span></span></button></sc-for>
+    </div>
+    <div style="font: 500 12px/18px var(--font-sans); color: var(--ink-muted);">Banner creative is supplied by the bank. Money Sense adds the Sponsored label.</div>
+  </div>
+</section>
+
+<section id="offers" aria-label="Northbridge offers by season" style="max-width: 1200px; margin: 0 auto; padding: 128px 24px 0; box-sizing: border-box;" class="bp-pad">
+  <div style="font: 700 11px/16px var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-text);">Offers</div>
+  <h2 class="bp-h2 bp-rise" style="margin: 12px 0 0; font: 400 64px/1.02 var(--font-display); letter-spacing: -0.035em;">Offers, by the way people spend.</h2>
+  <div class="bp-four" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 48px;">
+    <a class="bp-art" href="#" aria-label="Dining offers, 4 live">
+      <svg viewBox="0 0 320 400" role="img" aria-label="Comic scene: a steaming bowl of food">
+        <defs><pattern id="d1" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="6" cy="6" r="2.2" style="fill:var(--card-silver);opacity:.22"></circle></pattern></defs>
+        <rect width="320" height="400" style="fill:var(--card-graphite)"></rect><rect width="320" height="400" fill="url(#d1)"></rect>
+        <g transform="translate(8 8)"><ellipse cx="160" cy="276" rx="104" ry="20" style="fill:var(--card-lime)"></ellipse></g>
+        <path d="M60 230 H260 A100 100 0 0 1 60 230 Z" style="fill:var(--card-silver);stroke:var(--ink);stroke-width:6;stroke-linejoin:round"></path>
+        <ellipse cx="160" cy="230" rx="100" ry="18" style="fill:var(--surface-300);stroke:var(--ink);stroke-width:6"></ellipse>
+        <path d="M120 322 H200" style="stroke:var(--ink);stroke-width:6;stroke-linecap:round"></path>
+        <g style="fill:none;stroke:var(--card-silver);stroke-width:6;stroke-linecap:round"><path class="bp-steam" d="M124 190 q-14 -24 0 -46 q14 -24 0 -46"></path><path class="bp-steam b" d="M160 196 q-14 -24 0 -46 q14 -24 0 -46"></path><path class="bp-steam c" d="M196 190 q-14 -24 0 -46 q14 -24 0 -46"></path></g>
+        <path class="bp-spark bp-s" d="M262 90 l5 13 l13 5 l-13 5 l-5 13 l-5 -13 l-13 -5 l13 -5 z" style="fill:var(--card-lime)"></path>
+        <rect x="14" y="14" width="292" height="372" fill="none" style="stroke:var(--ink);stroke-width:6"></rect>
+      </svg>
+      <div style="padding: 20px 24px 24px; background: var(--surface-200); display: flex; flex-direction: column; gap: 4px;"><span style="font: 400 32px/36px var(--font-display); letter-spacing: -0.02em; color: var(--ink);">Dining.</span><span style="font: 500 12px/18px var(--font-utility); color: var(--ink-muted);">4 offers</span></div>
+    </a>
+    <a class="bp-art" href="#" aria-label="Travel offers, 3 live">
+      <svg viewBox="0 0 320 400" role="img" aria-label="Comic scene: a plane crossing the sky">
+        <defs><pattern id="d2" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="6" cy="6" r="2.2" style="fill:var(--card-silver);opacity:.22"></circle></pattern></defs>
+        <rect width="320" height="400" style="fill:var(--card-slate)"></rect><rect width="320" height="400" fill="url(#d2)"></rect>
+        <g class="bp-cloud c" style="animation-duration: 22s;" transform="translate(0 90)"><g transform="scale(.6)"><ellipse cx="0" cy="40" rx="86" ry="26" style="fill:var(--card-silver);stroke:var(--ink);stroke-width:7"></ellipse><ellipse cx="-24" cy="22" rx="38" ry="26" style="fill:var(--card-silver);stroke:var(--ink);stroke-width:7"></ellipse><rect x="-82" y="30" width="170" height="30" style="fill:var(--card-silver)"></rect></g></g>
+        <path d="M0 300 Q80 280 160 300 T320 290 V400 H0 Z" style="fill:var(--card-graphite);stroke:var(--ink);stroke-width:6"></path>
+        <g class="bp-plane"><g transform="translate(0 200)"><g transform="translate(8 8)"><path d="M0 0 L90 -14 L110 0 L90 14 Z" style="fill:var(--card-lime)"></path></g><path d="M0 0 L90 -14 L110 0 L90 14 Z" style="fill:var(--card-silver);stroke:var(--ink);stroke-width:6;stroke-linejoin:round"></path><path d="M40 0 L22 -42 L52 -42 L74 -6 Z" style="fill:var(--surface-300);stroke:var(--ink);stroke-width:6;stroke-linejoin:round"></path><path d="M40 0 L22 42 L52 42 L74 6 Z" style="fill:var(--surface-300);stroke:var(--ink);stroke-width:6;stroke-linejoin:round"></path><path d="M0 0 L-16 -22 L8 -14 Z" style="fill:var(--card-silver);stroke:var(--ink);stroke-width:5;stroke-linejoin:round"></path></g></g>
+        <path d="M0 250 H120" style="stroke:var(--card-silver);stroke-width:4;stroke-dasharray:10 12;fill:none" opacity=".5"></path>
+        <rect x="14" y="14" width="292" height="372" fill="none" style="stroke:var(--ink);stroke-width:6"></rect>
+      </svg>
+      <div style="padding: 20px 24px 24px; background: var(--surface-200); display: flex; flex-direction: column; gap: 4px;"><span style="font: 400 32px/36px var(--font-display); letter-spacing: -0.02em; color: var(--ink);">Travel.</span><span style="font: 500 12px/18px var(--font-utility); color: var(--ink-muted);">3 offers</span></div>
+    </a>
+    <a class="bp-art" href="#" aria-label="Shopping offers, 3 live">
+      <svg viewBox="0 0 320 400" role="img" aria-label="Comic scene: a swinging shopping bag with falling confetti">
+        <defs><pattern id="d3" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="6" cy="6" r="2.2" style="fill:var(--card-silver);opacity:.22"></circle></pattern></defs>
+        <rect width="320" height="400" style="fill:var(--card-graphite)"></rect><rect width="320" height="400" fill="url(#d3)"></rect>
+        <g style="fill:var(--card-lime)"><rect class="bp-fall" x="70" y="40" width="10" height="10"></rect><rect class="bp-fall b" x="170" y="30" width="8" height="8"></rect><rect class="bp-fall c" x="250" y="50" width="10" height="10"></rect><circle class="bp-fall c" cx="120" cy="30" r="5"></circle><circle class="bp-fall" cx="220" cy="20" r="5" style="animation-delay:-2.4s"></circle></g>
+        <g class="bp-bag"><g transform="translate(8 8)"><rect x="90" y="150" width="140" height="150" style="fill:var(--card-lime)"></rect></g><path d="M126 150 V120 a34 34 0 0 1 68 0 V150" style="fill:none;stroke:var(--ink);stroke-width:7;stroke-linecap:round"></path><rect x="90" y="150" width="140" height="150" style="fill:var(--card-silver);stroke:var(--ink);stroke-width:6;stroke-linejoin:round"></rect><circle cx="160" cy="226" r="22" style="fill:var(--card-graphite);stroke:var(--ink);stroke-width:5"></circle><path d="M152 226 h16 M160 218 v16" style="stroke:var(--card-silver);stroke-width:4;stroke-linecap:round"></path></g>
+        <rect x="14" y="14" width="292" height="372" fill="none" style="stroke:var(--ink);stroke-width:6"></rect>
+      </svg>
+      <div style="padding: 20px 24px 24px; background: var(--surface-200); display: flex; flex-direction: column; gap: 4px;"><span style="font: 400 32px/36px var(--font-display); letter-spacing: -0.02em; color: var(--ink);">Shopping.</span><span style="font: 500 12px/18px var(--font-utility); color: var(--ink-muted);">3 offers</span></div>
+    </a>
+    <a class="bp-art" href="#" aria-label="Seasonal offers, 2 live">
+      <svg viewBox="0 0 320 400" role="img" aria-label="Comic scene: a crescent moon and a swinging lantern">
+        <defs><pattern id="d4" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="6" cy="6" r="2.2" style="fill:var(--card-silver);opacity:.22"></circle></pattern><mask id="cut4"><rect width="320" height="400" fill="#fff"></rect><circle cx="214" cy="104" r="52" fill="#000"></circle></mask></defs>
+        <rect width="320" height="400" style="fill:var(--card-slate)"></rect><rect width="320" height="400" fill="url(#d4)"></rect>
+        <g transform="translate(8 8)"><circle cx="180" cy="110" r="62" mask="url(#cut4)" style="fill:var(--card-lime)"></circle></g>
+        <circle class="bp-sun bp-s" cx="180" cy="110" r="62" mask="url(#cut4)" style="fill:var(--card-silver)"></circle>
+        <g style="fill:var(--card-lime)"><path class="bp-spark bp-s" d="M262 190 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 z"></path><path class="bp-spark b bp-s" d="M70 70 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 z"></path></g>
+        <path d="M0 330 H40 V290 a20 20 0 0 1 40 0 V330 H120 V270 a28 28 0 0 1 56 0 V330 H320 V400 H0 Z" style="fill:var(--card-graphite);stroke:var(--ink);stroke-width:6;stroke-linejoin:round"></path>
+        <g class="bp-lantern"><path d="M70 14 V150" style="stroke:var(--ink);stroke-width:5"></path><g transform="translate(8 8)"><path d="M46 162 H94 L102 214 L94 262 H46 L38 214 Z" style="fill:var(--card-lime)"></path></g><path d="M46 162 H94 L102 214 L94 262 H46 L38 214 Z" style="fill:var(--card-silver);stroke:var(--ink);stroke-width:6;stroke-linejoin:round"></path><path d="M70 170 V256 M46 214 H94" style="stroke:var(--ink);stroke-width:4;opacity:.5"></path><rect x="52" y="150" width="36" height="14" style="fill:var(--card-graphite);stroke:var(--ink);stroke-width:5"></rect></g>
+        <rect x="14" y="14" width="292" height="372" fill="none" style="stroke:var(--ink);stroke-width:6"></rect>
+      </svg>
+      <div style="padding: 20px 24px 24px; background: var(--surface-200); display: flex; flex-direction: column; gap: 4px;"><span style="font: 400 32px/36px var(--font-display); letter-spacing: -0.02em; color: var(--ink);">Seasons.</span><span style="font: 500 12px/18px var(--font-utility); color: var(--ink-muted);">2 offers</span></div>
+    </a>
+  </div>
+  <div class="bp-two" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 32px;">
+    <sc-for list="{{ offers }}" as="o" hint-placeholder-count="3"><x-import component-from-global-scope="MoneySense.OfferCard" merchant="{{ o.merchant }}" category="{{ o.category }}" value="{{ o.value }}" unit="{{ o.unit }}" title="{{ o.title }}" valid="{{ o.valid }}" verified="1 Dec 2026" style="max-width: none;"></x-import></sc-for>
+  </div>
+</section>
+
+<section id="video" aria-label="Video" style="max-width: 1200px; margin: 0 auto; padding: 128px 24px 0; box-sizing: border-box;" class="bp-pad">
+  <div style="font: 700 11px/16px var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-text);">Video</div>
+  <h2 class="bp-h2 bp-rise" style="margin: 12px 0 0; font: 400 64px/1.02 var(--font-display); letter-spacing: -0.035em;">Watch before you decide.</h2>
+  <div class="bp-two" style="display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 24px; margin-top: 48px; align-items: start;">
+    <div style="display: flex; flex-direction: column; gap: 16px;">
+      <div style="position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: var(--card-graphite); box-shadow: var(--shadow-hair);">
+        <svg viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Video poster: a card and a bank building in a comic scene" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block;">
+          <defs><pattern id="vp" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="7" cy="7" r="2.4" style="fill:var(--card-silver);opacity:.16"></circle></pattern></defs>
+          <rect width="960" height="540" fill="url(#vp)"></rect>
+          <g transform="translate(10 10)"><circle cx="760" cy="150" r="70" style="fill:var(--card-lime)"></circle></g>
+          <circle class="bp-sun bp-s" cx="760" cy="150" r="70" style="fill:var(--card-silver);stroke:var(--ink);stroke-width:5"></circle>
+          <g class="bp-float" style="--r:-6deg"><g transform="translate(120 120) rotate(-6)"><g transform="translate(8 8)"><rect width="220" height="138" rx="14" style="fill:var(--card-lime)"></rect></g><rect width="220" height="138" rx="14" style="fill:var(--card-silver);stroke:var(--ink);stroke-width:5"></rect><rect x="20" y="30" width="42" height="30" rx="6" style="fill:var(--card-graphite);stroke:var(--ink);stroke-width:4"></rect><rect x="20" y="92" width="130" height="8" rx="4" style="fill:var(--ink);opacity:.5"></rect></g></g>
+          <g transform="translate(10 10)" style="fill:var(--card-lime)"><rect x="560" y="330" width="260" height="210"></rect></g>
+          <path d="M550 330 L690 232 L830 330 Z" style="fill:var(--card-silver);stroke:var(--ink);stroke-width:5;stroke-linejoin:round"></path>
+          <rect x="560" y="330" width="260" height="210" style="fill:var(--surface-300);stroke:var(--ink);stroke-width:5"></rect>
+          <g style="fill:var(--card-silver);stroke:var(--ink);stroke-width:5"><rect x="582" y="352" width="26" height="156"></rect><rect x="632" y="352" width="26" height="156"></rect><rect x="722" y="352" width="26" height="156"></rect><rect x="772" y="352" width="26" height="156"></rect></g>
+          <rect x="0" y="500" width="960" height="40" style="fill:var(--card-slate);stroke:var(--ink);stroke-width:5"></rect>
+          <g class="bp-cloud" style="animation-duration: 40s;" transform="translate(0 70)"><g transform="scale(.8)"><ellipse cx="0" cy="40" rx="86" ry="26" style="fill:var(--card-silver);stroke:var(--ink);stroke-width:6"></ellipse><ellipse cx="-24" cy="22" rx="38" ry="26" style="fill:var(--card-silver);stroke:var(--ink);stroke-width:6"></ellipse><rect x="-82" y="30" width="170" height="30" style="fill:var(--card-silver)"></rect></g></g>
+        </svg>
+        <div style="position: absolute; inset: 0; display: grid; place-items: center;">
+          <span style="position: relative; display: grid; place-items: center;">
+            <span aria-hidden="true" class="bp-ring" style="position: absolute; width: 88px; height: 88px; border-radius: 999px; background: var(--card-silver);"></span>
+            <button class="bp-play" type="button" aria-label="{{ playLabel }}" onClick="{{ togglePlay }}">
+              <sc-if value="{{ playing }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" style="fill:currentColor"></path></svg></sc-if>
+              <sc-if value="{{ notPlaying }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5l11 7-11 7z" style="fill:currentColor;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round"></path></svg></sc-if>
+            </button>
+          </span>
+        </div>
+        <div style="position: absolute; left: 24px; right: 24px; bottom: 20px; display: flex; align-items: center; gap: 16px; color: var(--card-ink-light); font: 500 12px/18px var(--font-utility);">
+          <span style="flex: 1; height: 4px; border-radius: 999px; background: #ffffff33; overflow: hidden; display: block;"><span class="{{ progCls }}" style="display: block;"></span></span>
+          <span>{{ cur.time }}</span>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <h3 style="margin: 0; font: 400 32px/38px var(--font-display); letter-spacing: -0.02em;">{{ cur.title }}</h3>
+        <p style="margin: 0; max-width: 620px; font: 400 15px/24px var(--font-sans); color: var(--ink-soft);">{{ cur.body }}</p>
+        <div style="font: 500 12px/18px var(--font-sans); color: var(--ink-muted);">Video placeholder. The live page would play the film the bank approves.</div>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <sc-for list="{{ vids }}" as="v" hint-placeholder-count="3">
+        <button class="bp-vid" type="button" aria-pressed="{{ v.pressed }}" onClick="{{ v.pick }}">
+          <span aria-hidden="true" style="display: grid; place-items: center; height: 64px; border-radius: 10px; background: var(--card-graphite); color: var(--card-ink-light); background-image: radial-gradient(var(--card-silver) 1.2px, transparent 1.4px); background-size: 10px 10px;"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5l11 7-11 7z" style="fill:var(--card-silver);stroke:var(--card-silver);stroke-width:1.5;stroke-linejoin:round"></path></svg></span>
+          <span style="display: flex; flex-direction: column; gap: 4px;"><span style="font: 600 15px/22px var(--font-sans);">{{ v.title }}</span><span style="font: 500 12px/18px var(--font-utility); color: var(--ink-muted);">{{ v.meta }}</span></span>
+        </button>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section aria-label="Related editorial" style="max-width: 1200px; margin: 0 auto; padding: 128px 24px 0; box-sizing: border-box;" class="bp-pad">
+  <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 48px;">
+    <div style="flex: 1 1 480px; min-width: 0;">
+      <div style="font: 700 11px/16px var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-text);">Related reading</div>
+      <h2 class="bp-h2 bp-rise" style="margin: 12px 0 0; font: 400 64px/1.02 var(--font-display); letter-spacing: -0.035em;">From the Money Sense desk.</h2>
+    </div>
+    <x-import component-from-global-scope="MoneySense.Button" variant="secondary" size="md" icon="arrow-right" icon-position="right" href="#">All articles</x-import>
+  </div>
+  <div class="bp-four" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 48px;">
+    <sc-for list="{{ stories }}" as="a" hint-placeholder-count="3">
+      <a class="bp-link" href="#" style="display: flex; flex-direction: column; gap: 16px;">
+        <span style="position: relative; display: block; height: 220px; border-radius: 16px; overflow: hidden; background-color: var(--card-graphite); background-image: radial-gradient(var(--card-silver) 1.6px, transparent 1.8px); background-size: 14px 14px; box-shadow: var(--shadow-hair);"><span style="position: absolute; left: 20px; bottom: 20px; padding: 6px 12px; background: var(--card-lime); color: var(--card-ink-dark); font: 700 11px/16px var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase; box-shadow: inset 0 0 0 3px var(--card-ink-dark);">{{ a.cat }}</span></span>
+        <span style="font: 400 26px/32px var(--font-display); letter-spacing: -0.01em;">{{ a.title }}</span>
+        <span style="font: 400 15px/24px var(--font-sans); color: var(--ink-soft);">{{ a.dek }}</span>
+        <span style="font: 500 12px/18px var(--font-utility); color: var(--ink-muted);">{{ a.meta }}</span>
+      </a>
+    </sc-for>
+  </div>
+  <p style="margin: 32px 0 0; font: 500 12px/18px var(--font-sans); color: var(--ink-muted);">Articles are written by The Daily Star and are independent of this placement. Titles and dates here are placeholders.</p>
+</section>
+
+<section aria-label="Reader trust" style="max-width: 1200px; margin: 0 auto; padding: 128px 24px 0; box-sizing: border-box;" class="bp-pad">
+  <div style="font: 700 11px/16px var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-text);">Trust</div>
+  <h2 class="bp-h2 bp-rise" style="margin: 12px 0 0; font: 400 64px/1.02 var(--font-display); letter-spacing: -0.035em;">What readers say, kept apart from our checks.</h2>
+  <div class="bp-two" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin-top: 48px;">
+    <div style="padding: 40px; border-radius: 16px; background: var(--surface-200); box-shadow: var(--shadow-hair); display: flex; flex-direction: column; gap: 28px;">
+      <div style="display: flex; align-items: center; gap: 24px;">
+        <div style="font: 400 96px/1 var(--font-utility); letter-spacing: -0.05em; font-variant-numeric: tabular-nums;">{{ rating }}</div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <div style="display: flex; gap: 3px;" role="img" aria-label="Average reader rating out of 5"><sc-for list="{{ starsAvg }}" as="d" hint-placeholder-count="5"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9 6.8 19.7l1-5.9-4.3-4.1 5.9-.8z" style="{{ d.fill }}"></path></svg></sc-for></div>
+          <div style="font: 500 13px/20px var(--font-sans); color: var(--ink-soft);">Across all Northbridge offers</div>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <sc-for list="{{ dist }}" as="r" hint-placeholder-count="5">
+          <div style="display: grid; grid-template-columns: 16px 1fr 44px; align-items: center; gap: 12px; font: 500 12px/18px var(--font-utility); color: var(--ink-muted);"><span>{{ r.star }}</span><span style="height: 8px; border-radius: 999px; background: var(--surface-300); overflow: hidden; display: block;"><span class="bp-bar" style="display: block; height: 100%; width: {{ r.pct }}; background: var(--accent); animation-delay: {{ r.delay }};"></span></span><span style="text-align: right;">{{ r.pct }}</span></div>
+        </sc-for>
+      </div>
+      <div style="font: 500 12px/18px var(--font-sans); color: var(--ink-muted);">Ratings come from readers. Money Sense does not edit them, and they never change the order of offers or cards. Figures here are sample values.</div>
+    </div>
+    <div style="padding: 40px; border-radius: 16px; background: var(--surface-200); box-shadow: var(--shadow-hair); display: flex; flex-direction: column; gap: 28px;">
+      <div style="font: 400 32px/36px var(--font-display); letter-spacing: -0.02em;">How an offer reaches this page.</div>
+      <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0; position: relative;">
+        <sc-for list="{{ steps }}" as="s" hint-placeholder-count="3">
+          <li style="display: grid; grid-template-columns: 24px 1fr; gap: 20px; padding-bottom: 28px; position: relative;">
+            <span style="display: flex; flex-direction: column; align-items: center; gap: 0;"><span class="bp-dot {{ s.cls }}" style="width: 24px; height: 24px; border-radius: 999px; background: var(--accent); display: grid; place-items: center; color: var(--card-ink-dark); font: 700 12px/1 var(--font-utility);">{{ s.n }}</span></span>
+            <span style="display: flex; flex-direction: column; gap: 4px;"><span style="font: 600 16px/24px var(--font-sans);">{{ s.title }}</span><span style="font: 400 14px/22px var(--font-sans); color: var(--ink-soft);">{{ s.body }}</span></span>
+          </li>
+        </sc-for>
+      </ol>
+      <x-import component-from-global-scope="MoneySense.SourceNote" status="bank-confirmed" date="Verified 28 Nov 2026" href="#"></x-import>
+    </div>
+  </div>
+</section>
+
+
+<section aria-label="Placement details" style="max-width: 1200px; margin: 0 auto; padding: 128px 24px 0; box-sizing: border-box;" class="bp-pad">
+  <div style="padding: 40px; border-radius: 16px; background: var(--surface-200); box-shadow: var(--shadow-hair); display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; align-items: center;">
+    <div style="display: flex; flex-direction: column; gap: 12px; max-width: 620px;">
+      <x-import component-from-global-scope="MoneySense.Badge" kind="sponsored">Sponsored</x-import>
+      <div style="font: 400 36px/40px var(--font-display); letter-spacing: -0.02em;">This page is a labelled placement.</div>
+      <p style="margin: 0; font: 400 15px/24px var(--font-sans); color: var(--ink-soft);">It runs from [START DATE] to [END DATE] and is owned by [NAMED OWNER]. It sits apart from the ordered card shelf and does not change how offers or cards are listed.</p>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px;"><x-import component-from-global-scope="MoneySense.Button" variant="primary" size="md" href="#">Request an edit</x-import><x-import component-from-global-scope="MoneySense.Button" variant="outline" size="md" href="#">Download the report</x-import></div>
+  </div>
+</section>
+</main>
+
+<footer style="margin-top: 128px; background: var(--surface-200);">
+  <div class="bp-pad" style="max-width: 1200px; margin: 0 auto; padding: 48px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font: 400 12px/20px var(--font-sans); color: var(--ink-muted);">
+    <span>Money Sense is published by The Daily Star. Offers, dates and figures on this page are placeholders. Logo marks are placeholders until the bank approves its own.</span>
+    <span>© The Daily Star</span>
+  </div>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7600}}'>
+class Component extends DCLogic {
+  state = { p: 0, sel: 0, hold: false, vid: 0, play: false, bn: 0, bhold: false };
+
+  componentDidMount() {
+    let calm = false;
+    try { calm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+    this.calm = calm;
+    if (calm) { this.setState({ p: 1 }); return; }
+    const t0 = Date.now();
+    this.tick = setInterval(() => {
+      const x = Math.min(1, (Date.now() - t0) / 1600);
+      this.setState({ p: x });
+      if (x >= 1) clearInterval(this.tick);
+    }, 40);
+    this.schedule();
+    this.scheduleB();
+  }
+  componentDidUpdate() { this.schedule(); this.scheduleB(); }
+  componentWillUnmount() { clearInterval(this.tick); clearTimeout(this.t); clearTimeout(this.tb); }
+  scheduleB() {
+    if (this.calm) return;
+    const s = this.state;
+    const key = s.bn + '|' + s.bhold;
+    if (this.kb === key) return;
+    this.kb = key;
+    clearTimeout(this.tb);
+    if (s.bhold) return;
+    this.tb = setTimeout(() => this.setState({ bn: (this.state.bn + 1) % 3 }), 6000);
+  }
+  schedule() {
+    if (this.calm) return;
+    const s = this.state;
+    const key = s.sel + '|' + s.hold;
+    if (this.k === key) return;
+    this.k = key;
+    clearTimeout(this.t);
+    if (s.hold) return;
+    this.t = setTimeout(() => this.go(1), 6000);
+  }
+  go(d) { this.setState({ sel: (this.state.sel + d + 3) % 3 }); }
+
+  renderVals() {
+    const s = this.state;
+    const e = 1 - Math.pow(1 - s.p, 3);
+    const CARDS = [
+      { id: 0, fits: ['Dining', 'Travel'], bank: 'Northbridge Bank', product: 'Visa Platinum', network: 'Visa', tier: 'platinum', tone: 'mist', orientation: 'horizontal', suits: 'Suits people who eat out twice a week and fly a few times a year.', tags: ['Buy one get one', 'Two lounge visits', '0% instalment', 'Points on dining'], fee: 'Tk 3,500', renewal: 'Free renewal with Tk 1,50,000 yearly spend', income: 'Tk 60,000 a month', offers: 4, status: 'bank-confirmed', verified: 'Verified 28 Nov 2026' },
+      { id: 3, fits: ['Travel'], bank: 'Northbridge Bank', product: 'World Mastercard', network: 'Mastercard', tone: 'graphite', orientation: 'vertical', suits: 'Suits people who fly often and want cover when they travel.', tags: ['Unlimited lounge access', 'Travel insurance'], fee: 'Tk 10,000', renewal: 'Not stated', income: 'Tk 2,00,000 a month', offers: 3, status: 'bank-confirmed', verified: 'Verified 28 Nov 2026' },
+      { id: 6, fits: ['Everyday', 'No annual fee', 'First card'], bank: 'Northbridge Bank', product: 'Visa Classic', network: 'Visa', tone: 'silver', orientation: 'horizontal', suits: 'Suits people taking a first card with no annual fee.', tags: ['No annual fee', 'Cashback on groceries'], fee: 'Tk 0', renewal: 'Free for life', income: 'Tk 25,000 a month', offers: 2, status: 'bank-confirmed', verified: 'Verified 28 Nov 2026' }
+    ];
+    const SIL = 'fill:var(--card-silver);stroke:var(--ink);stroke-width:5;';
+    const BN = [
+      { title: 'Visa Platinum, with two lounge visits.', line: 'Annual fee Tk 3,500. Renewal terms apply.', variant: 'secondary', bg: 'var(--card-graphite)', fg: 'var(--card-ink-light)', card: SIL },
+      { title: 'World Mastercard, with unlimited lounge access.', line: 'Annual fee Tk 10,000. Income from Tk 2,00,000 a month.', variant: 'secondary', bg: 'var(--card-slate)', fg: 'var(--card-ink-light)', card: 'fill:var(--card-graphite);stroke:var(--card-silver);stroke-width:5;' },
+      { title: 'Visa Classic, with no annual fee.', line: 'Cashback on groceries. Income from Tk 25,000 a month.', variant: 'primary', bg: 'var(--card-silver)', fg: 'var(--card-ink-dark)', card: 'fill:var(--surface-300);stroke:var(--ink);stroke-width:5;' }
+    ];
+    const VIDS = [
+      { title: 'World Mastercard, explained.', body: 'A walk through fees, lounge access and travel cover, with the terms on screen.', time: '2:48', kind: 'Card guide' },
+      { title: 'Claiming a dining offer, step by step.', body: 'Booking, paying with the right card and checking the discount at the till.', time: '1:52', kind: 'How to' },
+      { title: 'Eid spending and instalments.', body: 'How a 0% plan is billed and what to check before you sign.', time: '3:20', kind: 'Explainer' }
+    ];
+    const GREEN = 'fill:var(--ink-soft);stroke:var(--ink-soft);stroke-width:1.5;stroke-linejoin:round;';
+    const EMPTY = 'fill:none;stroke:var(--ink-muted);stroke-width:1.5;stroke-linejoin:round;';
+    const n = (v) => Math.round(v * e);
+    const k = (v) => { const x = n(v); return String(x).replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
+    return {
+      navLinks: [{ label: 'Offers', href: '#' }, { label: 'Cards', href: '#' }, { label: 'Articles', href: '#' }, { label: 'Tools', href: '#' }, { label: 'How we verify', href: '#' }],
+      heroStats: [
+        { value: String(n(12)), label: 'Live offers' },
+        { value: String(n(3)), label: 'Cards listed' },
+        { value: (4.6 * e).toFixed(1), label: 'Reader rating' },
+        { value: k(18400), label: 'Readers this month' }
+      ],
+      ticker: [['Saffron Table', '20% off dinner'], ['Domestic air fares', '10% off'], ['0% EMI on phones', '12 months'], ['Eid fashion', '15% off'], ['Biryani delivery', 'Tk 150 off'], ['Lounge visits', 'Two a year']].concat([['Saffron Table', '20% off dinner'], ['Domestic air fares', '10% off'], ['0% EMI on phones', '12 months'], ['Eid fashion', '15% off'], ['Biryani delivery', 'Tk 150 off'], ['Lounge visits', 'Two a year']]).map((t) => ({ name: t[0], deal: t[1] })),
+      featured: CARDS[s.sel],
+      tiles: CARDS.map((c, i) => ({ card: c, on: i === s.sel, pick: () => this.setState({ sel: i, hold: false }) })),
+      hold: () => this.setState({ hold: true }),
+      release: () => this.setState({ hold: false }),
+      offers: [
+        { merchant: 'Saffron Table', category: 'Dining', value: '20', unit: '% off', title: 'Dinner for up to four people', valid: 'Ends 28 Feb 2027' },
+        { merchant: 'Domestic air fares', category: 'Travel', value: '10', unit: '% off', title: 'Economy fares on selected routes', valid: 'Ends 31 Jan 2027' },
+        { merchant: 'Phone retailers', category: 'Shopping', value: '0', unit: '% EMI', title: 'Twelve months, no processing fee', valid: 'Ends 15 Jan 2027' }
+      ],
+      banners: BN.map((b, i) => ({
+        title: b.title, line: b.line, variant: b.variant, cardStyle: b.card,
+        hidden: i === s.bn ? 'false' : 'true',
+        style: 'position:absolute;inset:0;background:' + b.bg + ';color:' + b.fg + ';opacity:' + (i === s.bn ? 1 : 0) + ';transform:translateX(' + (i === s.bn ? 0 : (i < s.bn ? -24 : 24)) + 'px);pointer-events:' + (i === s.bn ? 'auto' : 'none') + ';',
+        label: 'Show banner ' + (i + 1) + ' of 3', pressed: i === s.bn ? 'true' : 'false',
+        fillCls: i === s.bn ? (this.calm || s.bhold ? 'bp-segfill done' : 'bp-segfill run') : (i < s.bn ? 'bp-segfill done' : 'bp-segfill'),
+        pick: () => this.setState({ bn: i })
+      })),
+      bhold: () => this.setState({ bhold: true }),
+      brelease: () => this.setState({ bhold: false }),
+      cur: VIDS[s.vid],
+      playing: s.play,
+      notPlaying: !s.play,
+      playLabel: s.play ? 'Pause video' : 'Play video',
+      progCls: s.play ? 'bp-prog run' : 'bp-prog',
+      togglePlay: () => this.setState({ play: !this.state.play }),
+      vids: VIDS.map((v, i) => ({ title: v.title, meta: v.time + ' · ' + v.kind, pressed: i === s.vid ? 'true' : 'false', pick: () => this.setState({ vid: i, play: false }) })),
+      stories: [
+        { cat: 'Cards', title: 'How lounge access works on a Visa Platinum card.', dek: 'What counts as a visit, who can come with you, and where the limits sit.', meta: 'The Daily Star · 28 Nov 2026 · 6 min' },
+        { cat: 'Instalments', title: 'What a 0% instalment costs when you miss a payment.', dek: 'Processing fees, late charges and how the plan ends early.', meta: 'The Daily Star · 21 Nov 2026 · 5 min' },
+        { cat: 'Offers', title: 'Reading the fine print on a dining discount.', dek: 'Booking rules, blackout days and the menus that are left out.', meta: 'The Daily Star · 14 Nov 2026 · 4 min' }
+      ],
+      rating: '4.6',
+      starsAvg: [1, 2, 3, 4, 5].map((q) => ({ fill: q <= 5 ? GREEN : EMPTY })),
+      dist: [[5, 68], [4, 24], [3, 5], [2, 2], [1, 1]].map((r, i) => ({ star: r[0], pct: r[1] + '%', delay: (i * 120) + 'ms' })),
+      steps: [
+        { n: '1', cls: '', title: 'The bank sends the terms.', body: 'Fees, dates and conditions arrive in writing from Northbridge.' },
+        { n: '2', cls: 's2', title: 'We check them.', body: 'An editor compares the terms with the bank site and a second source, and notes any gap.' },
+        { n: '3', cls: 's3', title: 'It is published with a date.', body: 'Every offer shows its status and the day it was last verified.' }
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>
